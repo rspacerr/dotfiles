@@ -33,6 +33,13 @@ inoremap " ""<Esc>ha
 inoremap ' ''<Esc>ha
 inoremap ` ``<Esc>ha
 
+" Use ctrl-[hjkl] to select the active split
+" https://stackoverflow.com/questions/6053301/easier-way-to-navigate-between-vim-split-panes
+nmap <silent> <c-k> :wincmd k<CR>
+nmap <silent> <c-j> :wincmd j<CR>
+nmap <silent> <c-h> :wincmd h<CR>
+nmap <silent> <c-l> :wincmd l<CR>
+
 " status line
 " Clear status line when vimrc is reloaded.
 set statusline=
