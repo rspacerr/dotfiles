@@ -86,12 +86,18 @@ done
 # TODO: move to separate file
 # if on wayland, install waywall for mcsr
 if [[ ${OS_VERSION} == "linux" ]] -a [[ $(echo $XDG_SESSION_TYPE) == "wayland" ]] ; then
-    cd ${HOME}
-    git clone https://github.com/tesselslate/waywall
-    cd waywall
-    make
-    mkdir -p $HOME/mcsr
-    export PATH="$HOME/mcsr/waywall/build/waywall/waywall:$PATH"
+    # prompt for mcsr
+    read -p "Detected wayland machine. Install waywall config for mcsr? (y/n) " -r
+    echo    # (optional) move to a new line
+    if [[ $REPLY =~ ^[Yy]$ ]]
+    then
+	cd ${HOME}
+	git clone https://github.com/tesselslate/waywall
+	cd waywall
+	make
+	mkdir -p $HOME/mcsr
+	export PATH="$HOME/mcsr/waywall/build/waywall/waywall:$PATH"
+    fi
 fi
 
 # setup symlinks
