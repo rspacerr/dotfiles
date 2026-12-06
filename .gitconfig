@@ -1,0 +1,14 @@
+[user]
+  username = rspacerr
+[commit]
+  gpgsign = true
+[pull]
+  rebase = false
+  ff = only
+[init]
+  defaultBranch = main
+[core]
+  editor = nvim
+[include]
+  path=~/.dotfiles/.gitconfig.local
+

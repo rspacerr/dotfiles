@@ -1,5 +1,4 @@
-.bashrc.bak
-.zshrc.bak
+*.bak
 
 nvim/tags
 nvim/test.sh
@@ -8,5 +7,7 @@ nvim/nvim
 
 nvim/spell/
 nvim/lazy-lock.json
+
+*.local
 
 TODO
