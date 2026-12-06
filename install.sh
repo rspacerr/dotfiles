@@ -2,7 +2,8 @@
 # https://github.com/mattjmorrison/dotfiles/blob/master/install-scripts/Linux/
 # https://github.com/nickjj/dotfiles/blob/master/install ./install.sh
 
-PACKAGES="git vim-gtk3 xclip wl-clipboard neovim zsh zinit" DOT=${HOME}/.dotfiles
+PACKAGES="git vim-gtk3 xclip wl-clipboard neovim zsh zinit" 
+DOT=${HOME}/.dotfiles
 OS_TYPE="$(uname | tr "[:upper:]" "[:lower:]")"
 ZSH_INSTALL_SCRIPT=${DOT}/zsh/zsh_install.sh
 ZSH_THEME=${DOT}/zsh/link-p10k.sh
@@ -17,7 +18,6 @@ else
     echo "The only package managers supported are: ${SUPPORTED}"
     exit 1
 fi
-
 if [[ ! -d $DOT ]]; then
     echo "Dotfiles directory not found at ${DOT}"
     exit
