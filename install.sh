@@ -1,12 +1,12 @@
 # !/bin/bash
 # https://github.com/mattjmorrison/dotfiles/blob/master/install-scripts/Linux/
-# https://github.com/nickjj/dotfiles/blob/master/install
-# ./install.sh
+# https://github.com/nickjj/dotfiles/blob/master/install ./install.sh
 
 PACKAGES="git vim-gtk3 xclip wl-clipboard neovim zsh zinit"
 DOT=${HOME}/.dotfiles
 OS_TYPE="$(uname | tr "[:upper:]" "[:lower:]")"
-ZSH_INSTALL_SCRIPT=${HOME}/.dotfiles/zsh/zsh_install.sh
+ZSH_INSTALL_SCRIPT=${DOT}/zsh/zsh_install.sh
+ZSH_THEME=${DOT}/zsh/link-p10k.sh
 
 SUPPORTED="apt dnf"
 ## TODO: separate script for pacman
@@ -88,7 +88,7 @@ done
 if [[ ${OS_VERSION} == "linux" ]] -a [[ $(echo $XDG_SESSION_TYPE) == "wayland" ]] ; then
     # prompt for mcsr
     read -p "Detected wayland machine. Install waywall config for mcsr? (y/n) " -r
-    echo    # (optional) move to a new line
+    echo 
     if [[ $REPLY =~ ^[Yy]$ ]]
     then
 	cd ${HOME}
@@ -107,6 +107,20 @@ sh ./setup-symlinks.sh
 # default to zsh
 echo "Changing default shell to $(which zsh)..."
 chsh -s $(which zsh)
+
+echo "Linking zsh theme..."
+if [[ -f $ZSH_INSTALL_SCRIPT ]]; then
+    echo "Zsh install file not found at ${ZSH_INSTALL_SCRIPT}"
+    exit
+fi
+
+if [[ -f $ZSH_THEME_FILE ]]; then
+    pushd
+    cd ${DOT}/zsh/
+    sh ./link-p10k.sh
+    popd
+else
+    echo "Unable to find ZSH theme."
 
 echo "Successfully installed zsh and all plugins!"
 echo "Start a new shell or run source ~/.zshrc for changes to take effect."
