@@ -2,8 +2,7 @@
 # https://github.com/mattjmorrison/dotfiles/blob/master/install-scripts/Linux/
 # https://github.com/nickjj/dotfiles/blob/master/install ./install.sh
 
-PACKAGES="git vim-gtk3 xclip wl-clipboard neovim zsh zinit"
-DOT=${HOME}/.dotfiles
+PACKAGES="git vim-gtk3 xclip wl-clipboard neovim zsh zinit" DOT=${HOME}/.dotfiles
 OS_TYPE="$(uname | tr "[:upper:]" "[:lower:]")"
 ZSH_INSTALL_SCRIPT=${DOT}/zsh/zsh_install.sh
 ZSH_THEME=${DOT}/zsh/link-p10k.sh
@@ -91,12 +90,15 @@ if [[ ${OS_VERSION} == "linux" ]] -a [[ $(echo $XDG_SESSION_TYPE) == "wayland" ]
     echo 
     if [[ $REPLY =~ ^[Yy]$ ]]
     then
+	# build waywall from source, add to path
 	cd ${HOME}
 	git clone https://github.com/tesselslate/waywall
 	cd waywall
 	make
 	mkdir -p $HOME/mcsr
 	export PATH="$HOME/mcsr/waywall/build/waywall/waywall:$PATH"
+	# TODO: full setup found here: https://its-saanvi.github.io/linux-mcsr/minecraft/wayland/waywall.html
+	# left to user to customize for now
     fi
 fi
 
